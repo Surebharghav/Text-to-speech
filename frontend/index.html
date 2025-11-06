@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakFlow - Text to Speech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sign In Page -->
+        <div id="signin-page" class="page active">
+            <div class="signin-container">
+                <div class="signin-card">
+                    <div class="signin-header">
+                        <div class="logo">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 10v12M16 8v16M20 10v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>SpeakFlow</span>
+                        </div>
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to your account to continue</p>
+                    </div>
+
+                    <form id="signin-form" class="signin-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </form>
+
+                    <div class="signin-footer">
+                        <p>Don't have an account? <a href="#" id="toggle-signup">Sign up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div id="signup-page" class="page">
+            <div class="signin-container">
+                <div class="signin-card">
+                    <div class="signin-header">
+                        <div class="logo">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 10v12M16 8v16M20 10v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>SpeakFlow</span>
+                        </div>
+                        <h1>Create Account</h1>
+                        <p>Join us to start converting text to speech</p>
+                    </div>
+
+                    <form id="signup-form" class="signin-form">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" name="name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-email">Email Address</label>
+                            <input type="email" id="signup-email" name="email" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" name="password" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+
+                    <div class="signin-footer">
+                        <p>Already have an account? <a href="#" id="toggle-signin">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Page -->
+        <div id="app-page" class="page">
+            <nav class="navbar">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 10v12M16 8v16M20 10v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>SpeakFlow</span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </nav>
+
+            <main class="app-main">
+                <div class="container">
+                    <div class="app-header">
+                        <h1>Text to Speech Converter</h1>
+                        <p>Convert your text into natural-sounding speech</p>
+                    </div>
+
+                    <div class="tts-section">
+                        <div class="input-section">
+                            <label for="text-input">Enter Your Text</label>
+                            <textarea id="text-input" placeholder="Type or paste your text here..." rows="8"></textarea>
+                            <div class="char-count">
+                                <span id="char-count">0</span> / 5000 characters
+                            </div>
+                        </div>
+
+                        <div class="controls-section">
+                            <div class="control-group">
+                                <label for="voice-select">Voice</label>
+                                <select id="voice-select">
+                                    <option value="en-US">English (US)</option>
+                                    <option value="en-GB">English (UK)</option>
+                                    <option value="es-ES">Spanish</option>
+                                    <option value="fr-FR">French</option>
+                                    <option value="de-DE">German</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="speed-slider">Speed</label>
+                                <input type="range" id="speed-slider" min="0.5" max="2" step="0.1" value="1">
+                                <span id="speed-value">1x</span>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="pitch-slider">Pitch</label>
+                                <input type="range" id="pitch-slider" min="0.5" max="2" step="0.1" value="1">
+                                <span id="pitch-value">1x</span>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button id="convert-btn" class="btn btn-primary">Convert to Speech</button>
+                            <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                        </div>
+
+                        <div id="player-section" class="player-section hidden">
+                            <div class="player">
+                                <audio id="audio-player" controls></audio>
+                            </div>
+                            <button id="download-btn" class="btn btn-secondary">Download Audio</button>
+                        </div>
+
+                        <div id="error-message" class="error-message hidden"></div>
+                        <div id="loading-spinner" class="loading-spinner hidden">
+                            <div class="spinner"></div>
+                            <p>Converting text to speech...</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
